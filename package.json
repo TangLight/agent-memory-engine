@@ -1,0 +1,30 @@
+{
+  "name": "agent-memory-engine",
+  "version": "1.0.0",
+  "description": "GitHub-backed multi-device & multi-agent long-term memory sync engine with observable scheduling, secret scanning, Junction linking, and Context-Mode optimization.",
+  "type": "module",
+  "bin": {
+    "mem-sync": "./bin/mem-sync.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs",
+    "status": "node ./bin/mem-sync.mjs status",
+    "sync": "node ./bin/mem-sync.mjs now",
+    "doctor": "node ./bin/mem-sync.mjs doctor",
+    "panel": "node ./bin/mem-sync.mjs panel"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "ai-agent",
+    "memory",
+    "opencode",
+    "codex",
+    "antigravity",
+    "workbuddy",
+    "context-mode",
+    "mcp"
+  ],
+  "license": "MIT"
+}
