@@ -3,22 +3,22 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { HOT_MEMORY_BUDGET_BYTES } from './config.mjs';
 
-function runCliCommand(commandLine, timeout = 25000) {
+function runContextMode(args, timeout = 25000) {
   if (process.platform === 'win32') {
-    return spawnSync('cmd.exe', ['/d', '/s', '/c', commandLine], {
+    return spawnSync(process.env.ComSpec || 'cmd.exe', ['/c', 'context-mode.cmd', ...args], {
       encoding: 'utf8',
       timeout,
       windowsHide: true
     });
   }
-  return spawnSync('/bin/sh', ['-c', commandLine], {
+  return spawnSync('context-mode', args, {
     encoding: 'utf8',
     timeout
   });
 }
 
 export function checkContextModeHealth() {
-  const res = runCliCommand('context-mode doctor', 25000);
+  const res = runContextMode(['doctor'], 25000);
 
   const output = ((res.stdout || '') + '\n' + (res.stderr || '')).trim();
   const installed = res.status === 0 || output.includes('AGENT');
@@ -44,7 +44,7 @@ export function checkContextModeHealth() {
 }
 
 export function ensureContextModeSetup() {
-  const res = runCliCommand('context-mode setup --yes', 60000);
+  const res = runContextMode(['setup', '--yes'], 60000);
   return {
     ok: res.status === 0,
     output: ((res.stdout || '') + '\n' + (res.stderr || '')).trim()
